@@ -6,13 +6,14 @@ Games Dashboard is the home for browser games by [Chris Awad](https://github.com
 
 | Game | How to play | Players |
 | --- | --- | --- |
+| <img src="icons/doodle-dash.png" width="48" height="48" alt=""> [Doodle Dash](https://doodledash.chrisawad.com/) | Draw a secret word while your friends guess. Pass one phone around or play online with up to eight players. Show the drawing on your TV with Chromecast. | Local PvP · Online PvP · Invite link, Five-character room code, QR code, Public matchmaking |
 | <img src="icons/arrow-cube.png" width="48" height="48" alt=""> [Arrow Cube](https://cube.chrisawad.com/) | Rotate a 3D cube to find a clear exit for each arrow. Clear every face to unlock a larger puzzle. | Solo puzzle |
 | <img src="icons/bus-jam.png" width="48" height="48" alt=""> [Bus Jam](https://buses.chrisawad.com/) | Send buses out of a crowded depot in the direction of their roof arrows. Match buses to waiting passengers by color before the stops fill up. | Solo puzzle |
+| <img src="icons/glow-trail.png" width="48" height="48" alt=""> [Glow Trail](https://glowtrail.chrisawad.com/) | Draw one continuous path through the numbered dots in order. Move up, down, left, or right and visit every cell exactly once. | Solo puzzle |
+| <img src="icons/queens.png" width="48" height="48" alt=""> [Queens](https://queens.chrisawad.com/) | Place seven queens so each row, column, and colored region has exactly one. No two queens may touch, even diagonally. | Solo puzzle |
 | <img src="icons/glow-words.png" width="48" height="48" alt=""> [Glow Words](https://words.chrisawad.com/) | Trace hidden words in a glowing letter garden. Choose a reading level, grid size, and word count, then play at your own pace or against the clock. | Solo word search |
 | <img src="icons/tic-tac-toe.png" width="48" height="48" alt=""> [Tic Tac Toe](https://tictactoe.chrisawad.com/) | Line up three marks before your opponent. Challenge T-3PO on three difficulty levels, pass one screen between two players, or invite a friend for a match. | Solo vs AI · Local PvP · Online PvP · Invite link, Room code, QR code |
 | <img src="icons/boxes.png" width="48" height="48" alt=""> [Boxes](https://boxes.chrisawad.com/) | Connect neighboring dots to claim boxes. Closing the fourth side earns another turn. Capture more boxes than your opponent to win. | Solo vs AI · Local PvP · Online PvP · Invite link, Six-character room code, QR code, Public matchmaking |
-| <img src="icons/queens.png" width="48" height="48" alt=""> [Queens](https://queens.chrisawad.com/) | Place seven queens so each row, column, and colored region has exactly one. No two queens may touch, even diagonally. | Solo puzzle |
-| <img src="icons/glow-trail.png" width="48" height="48" alt=""> [Glow Trail](https://glowtrail.chrisawad.com/) | Draw one continuous path through the numbered dots in order. Move up, down, left, or right and visit every cell exactly once. | Solo puzzle |
 
 The [game catalog](catalog.json) includes each game’s play URL, source repository, description, play modes, and launcher artwork. Each icon in [icons](icons) comes from the corresponding game’s published web app manifest.
 

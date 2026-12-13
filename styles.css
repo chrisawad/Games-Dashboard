@@ -168,6 +168,12 @@ select {
   background: #46345d center / cover no-repeat;
   border-bottom: 1px solid #ffffff12;
 }
+[data-game="doodle-dash"] .cover {
+  background:
+    url("./assets/doodle-dash-plane.svg") left 4% bottom 12% / 24% auto no-repeat,
+    url("./assets/doodle-dash-planet.svg") right 4% top 16% / 23% auto no-repeat,
+    #fff9eb;
+}
 [data-game="arrow-cube"] .cover { background-image: url("./assets/arrow-cube-cover.png"); }
 [data-game="bus-jam"] .cover { background-image: url("./assets/bus-jam-cover.png"); }
 [data-game="glow-words"] .cover { background-image: url("./assets/glow-words-cover.png"); }
