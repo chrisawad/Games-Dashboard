@@ -116,5 +116,23 @@
     "repositoryUrl": "https://github.com/chrisawad/Box-Game",
     "icon": "icons/boxes.png",
     "sourceIcon": "https://chrisawad.github.io/Box-Game/icons/board-192.png"
+  },
+  {
+    "id": "little-sparks",
+    "title": "Little Sparks",
+    "description": "Take turns with Name It, Read It, Make the Number, and Add It Up. A grown-up gives hints and reveals answers. Share one phone or invite up to seven other devices.",
+    "modes": [
+      "One-phone co-op",
+      "Private room co-op"
+    ],
+    "onlineJoin": [
+      "Invite link",
+      "Six-character room code",
+      "QR code"
+    ],
+    "playUrl": "https://littlesparks.chrisawad.com/",
+    "repositoryUrl": "https://github.com/chrisawad/little-sparks",
+    "icon": "icons/little-sparks.svg",
+    "sourceIcon": "https://chrisawad.github.io/little-sparks/spark.svg"
   }
 ]
