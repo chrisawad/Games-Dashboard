@@ -6,6 +6,7 @@ Games Dashboard is the home for browser games by [Chris Awad](https://github.com
 
 | Game | How to play | Players |
 | --- | --- | --- |
+| <img src="icons/strada-gt.png" width="48" height="48" alt=""> [Strada GT](https://stradagt.chrisawad.com/) | Drift through five 3D circuits and hit NOS on the straights. Tilt your phone to steer or cast the race to your TV in split screen. Race head-to-head in public matches or start a private race for up to six drivers. | Solo vs AI · Time trial · Online PvP · Invite link, Five-character room code, QR code, Public matchmaking |
 | <img src="icons/little-sparks.svg" width="48" height="48" alt=""> [Little Sparks](https://littlesparks.chrisawad.com/) | Take turns with Name It, Read It, Make the Number, and Add It Up. A grown-up gives hints and reveals answers. Share one phone or invite up to seven other devices. | One-phone co-op · Private room co-op · Invite link, Six-character room code, QR code |
 | <img src="icons/doodle-dash.png" width="48" height="48" alt=""> [Doodle Dash](https://doodledash.chrisawad.com/) | Draw a secret word while your friends guess. Pass one phone around or play online with up to eight players. Show the drawing on your TV with Chromecast. | Local PvP · Online PvP · Invite link, Five-character room code, QR code, Public matchmaking |
 | <img src="icons/arrow-cube.png" width="48" height="48" alt=""> [Arrow Cube](https://cube.chrisawad.com/) | Rotate a 3D cube to find a clear exit for each arrow. Clear every face to unlock a larger puzzle. | Solo puzzle |

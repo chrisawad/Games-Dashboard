@@ -1,5 +1,25 @@
 [
   {
+    "id": "strada-gt",
+    "title": "Strada GT",
+    "description": "Drift through five 3D circuits and hit NOS on the straights. Tilt your phone to steer or cast the race to your TV in split screen. Race head-to-head in public matches or start a private race for up to six drivers.",
+    "modes": [
+      "Solo vs AI",
+      "Time trial",
+      "Online PvP"
+    ],
+    "onlineJoin": [
+      "Invite link",
+      "Five-character room code",
+      "QR code",
+      "Public matchmaking"
+    ],
+    "playUrl": "https://stradagt.chrisawad.com/",
+    "repositoryUrl": "https://github.com/chrisawad/strada-gt",
+    "icon": "icons/strada-gt.png",
+    "sourceIcon": "https://chrisawad.github.io/strada-gt/icon-512.png"
+  },
+  {
     "id": "little-sparks",
     "title": "Little Sparks",
     "description": "Take turns with Name It, Read It, Make the Number, and Add It Up. A grown-up gives hints and reveals answers. Share one phone or invite up to seven other devices.",
