@@ -182,8 +182,8 @@ select {
 [data-game="boxes"] .cover { background-image: url("./assets/boxes-cover.png"); }
 [data-game="queens"] .cover { background-image: url("./assets/queens-cover.webp"); }
 [data-game="glow-trail"] .cover { background-image: url("./assets/glow-trail-cover.png"); }
-[data-game="glow-balance"] .cover {
-  background-image: url("./assets/glow-balance-cover.webp");
+[data-game="twilight"] .cover {
+  background-image: url("./assets/twilight-cover.webp");
   background-position: center 82%;
 }
 [data-game="little-sparks"] .cover { background-image: url("./assets/little-sparks-cover.webp"); }

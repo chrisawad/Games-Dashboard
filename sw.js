@@ -1,6 +1,6 @@
 // Bump this version when shipping changes to the offline library.
 const CACHE_PREFIX = "ultimate-games-dashboard::";
-const CACHE_NAME = CACHE_PREFIX + "v19";
+const CACHE_NAME = CACHE_PREFIX + "v20";
 const root = self.registration.scope;
 const absolute = path => new URL(path, root).href;
 const indexUrl = absolute("index.html");
@@ -11,7 +11,7 @@ const shell = [
   "assets/strada-gt-cover.webp", "assets/doodle-dash-plane.svg", "assets/doodle-dash-planet.svg",
   "assets/arrow-cube-cover.png", "assets/bus-jam-cover.png", "assets/glow-words-cover.png",
   "assets/tic-tac-toe-cover.png", "assets/boxes-cover.png", "assets/queens-cover.webp",
-  "assets/glow-trail-cover.png", "assets/glow-balance-cover.webp", "assets/little-sparks-cover.webp",
+  "assets/glow-trail-cover.png", "assets/twilight-cover.webp", "assets/little-sparks-cover.webp",
   "icons/ultimate-games-180.png", "icons/ultimate-games-192.png", "icons/ultimate-games-512.png"
 ];
 

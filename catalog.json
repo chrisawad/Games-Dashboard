@@ -93,16 +93,16 @@
     "sourceIcon": "https://chrisawad.github.io/Glow-Trail/icons/icon-192.png"
   },
   {
-    "id": "glow-balance",
-    "title": "Glow Balance",
+    "id": "twilight",
+    "title": "Twilight",
     "description": "Balance three suns and three moons in each row and column. Follow the clues and avoid three matching symbols in a row.",
     "modes": [
       "Solo puzzle"
     ],
-    "playUrl": "https://glowbalance.chrisawad.com/",
-    "repositoryUrl": "https://github.com/chrisawad/Glow-Balance",
-    "icon": "icons/glow-balance.png",
-    "sourceIcon": "https://chrisawad.github.io/Glow-Balance/icon-192.png"
+    "playUrl": "https://twilight.chrisawad.com/",
+    "repositoryUrl": "https://github.com/chrisawad/Twilight",
+    "icon": "icons/twilight.png",
+    "sourceIcon": "https://chrisawad.github.io/Twilight/icon-192.png"
   },
   {
     "id": "queens",
