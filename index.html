@@ -1,112 +1,192 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#18141f">
-  <meta name="description" content="Browse and play racing, drawing, puzzle, word, and strategy games by Chris Awad.">
-  <meta name="apple-mobile-web-app-title" content="Games Dashboard">
-  <title>Ultimate Games</title>
-  <link rel="canonical" href="https://games.chrisawad.com/">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" type="image/png" href="./icons/ultimate-games-192.png">
-  <link rel="apple-touch-icon" href="./icons/ultimate-games-180.png">
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./app.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="dashboard-shell" content="v21">
+<meta name="theme-color" content="#f8f9f6">
+<title>My Games</title>
+<meta name="description" content="Find a game to play on your own or with friends. Browse Chris Awad’s collection of puzzles, word games, races and more.">
+<meta name="apple-mobile-web-app-title" content="Games Dashboard">
+<link rel="canonical" href="https://games.chrisawad.com/">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/controller.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/dashboard-180.png">
+<link rel="preload" href="./assets/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./styles.css">
+<script src="./app.js" defer></script>
+<script>
+  // Apply the saved palette before the first paint.
+  try {
+    if (localStorage.getItem("games-dashboard.theme") === "night") document.documentElement.dataset.theme = "night";
+  } catch {}
+</script>
 </head>
 <body>
-  <a class="skip-link" href="#library">Skip to games</a>
-  <header class="topbar">
-    <div class="frame">
-      <div class="topbar-row">
-        <p class="topbar-title">Dashboard</p>
-        <div class="topbar-actions">
-          <button class="bar-button" id="install" type="button" aria-controls="install-help" hidden>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
-            </svg>
-            <span id="install-label">Install app</span>
-          </button>
-          <button class="bar-button share-button" id="share" type="button" hidden>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-              <path d="m18 5-12 7 12 7" fill="none" stroke="currentColor" stroke-width="2.25"/>
-              <circle cx="18" cy="5" r="3.5"/>
-              <circle cx="6" cy="12" r="3.5"/>
-              <circle cx="18" cy="19" r="3.5"/>
-            </svg>
-            Share
-          </button>
-        </div>
+<svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 14.5A9.5 9.5 0 0 1 9.5 3a9.4 9.4 0 1 0 11.5 11.5Z"/></symbol>
+  <symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><g stroke="none" fill="currentColor"><rect x="3" y="3" width="7.6" height="7.6" rx="1.8"/><rect x="13.4" y="3" width="7.6" height="7.6" rx="1.8"/><rect x="3" y="13.4" width="7.6" height="7.6" rx="1.8"/><rect x="13.4" y="13.4" width="7.6" height="7.6" rx="1.8"/></g></symbol>
+  <symbol id="i-solo" viewBox="0 0 24 24"><circle cx="12" cy="7.4" r="4"/><path d="M4.5 20c.1-8 14.9-8 15 0"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.8"/><path d="M2.5 20c0-7.5 13-7.5 13 0M16 4.8a3.5 3.5 0 0 1 0 6.6M17.5 14.6q4 1.2 4 5.4"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a15.5 15.5 0 0 1 0 19 15.5 15.5 0 0 1 0-19Z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.9 5.6C18.8 3 14.7 3 12 6 9.3 3 5.2 3 3.1 5.6-.5 10.1 4.2 15.1 12 20.8c7.8-5.7 12.5-10.7 8.9-15.2Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M5.4 4.8c0-1.9 2-2.8 3.5-1.9l12 7.2c1.5.9 1.5 2.9 0 3.8l-12 7.2c-1.5.9-3.5 0-3.5-1.9Z" stroke="none" fill="currentColor"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M12 11.5v5M12 7.5v.12" stroke-width="2.4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12.8" height="13.3" rx="3"/><path d="M4.5 16.1Q2.6 15.6 2.6 13V6q0-3.5 3.5-3.5h7q2.7 0 3.1 2"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M10 5H5q-2 0-2 2v12q0 2 2 2h12q2 0 2-2v-5M13 3h8v8M21 3 10 14"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V4M5 11l7-7 7 7"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 6-5.5 6L7 18M17 6l5.5 6-5.5 6M14 3l-4 18"/></symbol>
+</defs></svg>
+<a class="skip" href="#library">Skip to the games</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a href="#top" class="home" aria-label="Dashboard, back to top" id="top">
+      <img src="./assets/controller.svg" alt="" width="48" height="44">
+      <span>Dashboard</span>
+    </a>
+    <nav aria-label="Dashboard controls">
+      <button id="theme" class="theme" type="button" role="switch" aria-label="Evening theme" aria-checked="false" title="Switch to evening">
+        <span class="day"><svg class="ico i-sun" aria-hidden="true"><use href="#i-sun"/></svg></span><span class="night"><svg class="ico i-moon" aria-hidden="true"><use href="#i-moon"/></svg></span>
+      </button>
+      <span class="divider"></span>
+      <button id="install" hidden class="top-btn soft" type="button" aria-haspopup="dialog"><svg class="ico i-install" aria-hidden="true"><use href="#i-install"/></svg><span>Install<span class="wide"> app</span></span></button>
+      <button id="share" hidden class="top-btn primary" type="button" aria-haspopup="dialog"><svg class="ico i-share" aria-hidden="true"><use href="#i-share"/></svg>Share</button>
+    </nav>
+  </div>
+  <p class="wrap" id="install-status" role="status"></p>
+</header>
+<main class="wrap page">
+  <section class="welcome" aria-labelledby="title" aria-describedby="message">
+    <div class="panorama" aria-hidden="true"></div>
+    <div class="letter">
+      <h1 id="title">My <span>Games<svg viewBox="0 0 208 14" aria-hidden="true" preserveAspectRatio="none"><path d="M1 12C22 4 101 -3 162 3Q191 5 204 9Q210 11 206 12C137 6 81 7 10 14Z"/></svg></span></h1>
+      <p id="message">My daughter and I made <button class="story-link" type="button" disabled data-info="glow-words" aria-haspopup="dialog">Glow Words</button> together. I hope you find a game here that makes you say, <span class="quote">“One more round?”</span></p>
+      <div class="author">
+        <span class="signature">Chris Awad</span>
+        <svg class="heart-drawn" viewBox="0 0 32 30" aria-hidden="true"><path d="M14 26C8 20 1 12 3 7C5 2 12 5 15 12C19 2 29 1 29 8C29 15 18 23 13 26" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="author-role">Developer</span>
       </div>
-      <section class="install-help" id="install-help" aria-labelledby="install-heading" hidden>
-        <h2 id="install-heading">Install Games Dashboard</h2>
-        <p id="install-directions"></p>
-        <p>If this window has no browser menu, copy <a href="https://games.chrisawad.com/">games.chrisawad.com</a> and open it in your browser.</p>
-        <button class="bar-button" id="dismiss-install-help" type="button">Done</button>
-      </section>
-      <p class="bar-status" id="install-status" role="status"></p>
-      <p class="bar-status" id="share-status" role="status"></p>
-      <input id="share-link" type="url" aria-label="Dashboard link to copy" readonly hidden>
     </div>
-  </header>
-  <main class="page frame">
-    <header class="hero">
-      <div class="skyline" aria-hidden="true"></div>
-      <div class="hero-copy">
-        <h1>Ultimate <span>Games</span></h1>
-        <p>Pick a puzzle, find a word, or challenge a friend.</p>
+  </section>
+  <section class="library" id="library" aria-labelledby="library-title" tabindex="-1">
+    <div class="tools">
+      <div class="section-heading">
+        <h2 id="library-title">Game library</h2>
+        <span class="count" id="count" aria-hidden="true" hidden></span>
       </div>
-    </header>
-    <section id="library" tabindex="-1" aria-labelledby="library-heading">
-      <div class="toolbar">
-        <div class="section-title">
-          <span class="shelf-symbol" aria-hidden="true"></span>
-          <h2 id="library-heading">Game library</h2>
-          <span class="count" id="count" hidden></span>
-        </div>
-        <label class="filter" hidden>
-          <span class="visually-hidden">Filter games by play mode</span>
-          <select id="mode"><option value="">All play modes</option></select>
-        </label>
+      <div class="tabs" role="group" aria-label="Show games">
+        <button type="button" data-category="all" aria-pressed="true"><svg class="ico i-grid" aria-hidden="true"><use href="#i-grid"/></svg><span>All<span class="full-label"> games</span></span></button>
+        <button type="button" data-category="solo" aria-pressed="false"><svg class="ico i-solo" aria-hidden="true"><use href="#i-solo"/></svg>Solo</button>
+        <button type="button" data-category="together" aria-pressed="false"><svg class="ico i-people" aria-hidden="true"><use href="#i-people"/></svg>Together</button>
+        <button type="button" data-category="favorites" aria-pressed="false"><svg class="ico i-heart" aria-hidden="true"><use href="#i-heart"/></svg>Favorites</button>
       </div>
-      <p id="catalog-status" class="visually-hidden" role="status">Loading games…</p>
-      <noscript><p>Enable JavaScript to browse the library, or use the <a href="https://github.com/chrisawad/Games-Dashboard#ultimate-games">game links in the README</a>.</p></noscript>
-      <div class="games" id="games"></div>
-    </section>
-    <footer>
-      <div class="update-tools" id="update-tools" hidden>
-        <button class="bar-button" id="check-update" type="button">Check for updates</button>
-        <span id="update-status" role="status"></span>
-      </div>
-      <span>Games by <a href="https://github.com/chrisawad">Chris Awad</a></span>
-      <span>Opening a game for the first time may require a connection.</span>
-    </footer>
-  </main>
-  <dialog id="update-dialog" aria-labelledby="update-title" aria-describedby="update-detail">
-    <h2 id="update-title">A new version is ready</h2>
-    <p id="update-detail">Reload to use the latest Games Dashboard.</p>
-    <form method="dialog" class="update-actions">
-      <button class="bar-button share-button" id="apply-update" type="button" autofocus>Update now</button>
-      <button class="bar-button" type="submit">Later</button>
-    </form>
-  </dialog>
-  <template id="game-template">
-    <article class="card">
-      <div class="cover"><img class="game-icon" width="100" height="100" alt=""></div>
-      <div class="card-body">
-        <h3></h3>
-        <p class="description"></p>
-        <ul class="modes" aria-label="Play modes"></ul>
-        <details hidden>
-          <summary>Online play options</summary>
-          <ul class="join-options"></ul>
-        </details>
-        <div class="actions">
-          <a class="play" target="_top"><span class="play-symbol" aria-hidden="true"></span>Play</a>
-          <a class="source">Source</a>
-        </div>
-      </div>
-    </article>
-  </template>
+      <button id="find" class="find" type="button" aria-expanded="false" aria-controls="search-row" title="Search and filter" aria-label="Search and filter"><svg class="ico i-search" aria-hidden="true"><use href="#i-search"/></svg></button>
+    </div>
+    <div class="search-row" id="search-row" hidden>
+      <label class="query"><svg class="ico i-search" aria-hidden="true"><use href="#i-search"/></svg><span class="sr">Find a game</span>
+        <input id="q" type="search" placeholder="Find a game" maxlength="80" autocomplete="off"></label>
+      <label class="mode"><svg class="ico i-filter" aria-hidden="true"><use href="#i-filter"/></svg><span class="sr">Filter by play mode</span>
+        <select id="mode"><option value="">All play modes</option></select><svg class="ico i-chevron" aria-hidden="true"><use href="#i-chevron"/></svg></label>
+      <button id="clear-filter" type="button" class="text-action">Clear</button>
+    </div>
+    <p id="results-status" class="sr" role="status">Loading games…</p>
+    <p id="load-error" hidden role="alert">The game library couldn’t load. Check your connection and <button class="text-action" type="button" id="retry">try again</button>.</p>
+    <div class="games" id="games"></div>
+    <div id="empty" class="empty" hidden>
+      <span class="empty-icon"><svg class="ico i-heart" aria-hidden="true"><use href="#i-heart"/></svg></span>
+      <h3></h3><p></p>
+      <button type="button" id="show-all" class="soft">Show all games</button>
+    </div>
+  </section>
+  <footer>
+    <div id="update-tools" hidden>
+      <button type="button" class="soft" id="check-update">Check for updates</button>
+      <span id="update-status" role="status"></span>
+    </div>
+    <span>Games by <a href="https://github.com/chrisawad">Chris Awad</a></span>
+    <a href="https://github.com/chrisawad/Games-Dashboard"><svg class="ico i-code" aria-hidden="true"><use href="#i-code"/></svg>Dashboard source</a>
+    <a class="up" href="#top">Back to top<svg class="ico i-up" aria-hidden="true"><use href="#i-up"/></svg></a>
+    <span class="offline-tip">Opening a game for the first time may require a connection.</span>
+  </footer>
+</main>
+<dialog id="details" aria-labelledby="details-title">
+ <button type="button" class="close" aria-label="Close" data-close><svg class="ico i-x" aria-hidden="true"><use href="#i-x"/></svg></button>
+ <div class="scene" aria-hidden="true"></div>
+ <div class="detail-copy">
+   <h2 id="details-title"><img alt="" width="42" height="42"><span></span></h2>
+   <p class="description"></p>
+   <h3>Ways to play</h3>
+   <ul class="modes"></ul>
+   <div class="joining">
+     <h3>Join online</h3>
+     <ul class="join-options"></ul>
+   </div>
+   <div class="row">
+     <a class="primary big" target="_top"><svg class="ico i-play" aria-hidden="true"><use href="#i-play"/></svg><span></span></a>
+     <a class="source" target="_blank" rel="noopener"><svg class="ico i-code" aria-hidden="true"><use href="#i-code"/></svg>Source</a>
+   </div>
+ </div>
+</dialog>
+<dialog id="share-modal" aria-labelledby="share-title" class="small">
+ <button type="button" class="close" aria-label="Close" data-close><svg class="ico i-x" aria-hidden="true"><use href="#i-x"/></svg></button>
+ <div class="modal-symbol"><svg class="ico i-share" aria-hidden="true"><use href="#i-share"/></svg></div>
+ <h2 id="share-title">Share My Games</h2>
+ <p>Invite someone to pick a game with you.</p>
+ <input id="share-link" aria-label="Public dashboard address" readonly >
+ <div class="row">
+  <button type="button" class="soft" id="native" hidden><svg class="ico i-share" aria-hidden="true"><use href="#i-share"/></svg>Share</button>
+  <button type="button" class="primary" id="copy"><svg class="ico i-copy" aria-hidden="true"><use href="#i-copy"/></svg>Copy link</button>
+ </div>
+ <p class="status" id="copy-status" role="status"></p>
+</dialog>
+<dialog id="install-modal" class="small" aria-labelledby="install-title">
+ <button type="button" class="close" aria-label="Close" data-close><svg class="ico i-x" aria-hidden="true"><use href="#i-x"/></svg></button>
+ <div class="modal-symbol"><svg class="ico i-install" aria-hidden="true"><use href="#i-install"/></svg></div>
+ <h2 id="install-title">Install Games Dashboard</h2>
+ <p id="install-directions"></p>
+ <p>If there’s no browser menu, open <a href="https://games.chrisawad.com/" target="_blank" rel="noopener">games.chrisawad.com</a> in your browser.</p>
+ <button type="button" class="primary big" data-close>Done</button>
+</dialog>
+<dialog id="update-dialog" class="small" aria-labelledby="update-title" aria-describedby="update-detail">
+  <div class="modal-symbol"><svg class="ico i-install" aria-hidden="true"><use href="#i-install"/></svg></div>
+  <h2 id="update-title">A new version is ready</h2>
+  <p id="update-detail">Reload to use the latest Games Dashboard.</p>
+  <form method="dialog" class="row">
+    <button class="soft" type="submit">Later</button>
+    <button class="primary" id="apply-update" type="button" autofocus>Update now</button>
+  </form>
+</dialog>
+<noscript><p>Enable JavaScript to browse the library, or open the <a href="https://github.com/chrisawad/Games-Dashboard#my-games">game links in the README</a>.</p></noscript>
+<template id="game-template">
+  <article class="card">
+    <div class="scene" aria-hidden="true"></div>
+    <button type="button" class="favorite" aria-pressed="false"><svg class="ico i-heart" aria-hidden="true"><use href="#i-heart"/></svg></button>
+    <div class="body">
+      <h3></h3>
+      <p></p>
+      <div class="tags"></div>
+      <a class="play primary" target="_top"><svg class="ico i-play" aria-hidden="true"><use href="#i-play"/></svg>Play</a>
+      <button type="button" class="details" aria-haspopup="dialog"><span>Details</span><svg class="ico i-right" aria-hidden="true"><use href="#i-right"/></svg><svg class="ico i-info" aria-hidden="true"><use href="#i-info"/></svg></button>
+    </div>
+  </article>
+</template>
+<template id="art-little-sparks"><i class="spark" aria-hidden="true"></i><img class="scene-svg" src="./assets/little-sparks-art.svg" alt=""></template>
+<template id="art-doodle-dash"><i class="plane" aria-hidden="true"></i><i class="planet" aria-hidden="true"></i><i class="ghost" aria-hidden="true"></i><i class="pencil" aria-hidden="true"></i><img class="scene-svg" src="./assets/doodle-dash-art.svg" alt=""></template>
+<template id="art-arrow-cube"><img class="scene-svg" src="./assets/arrow-cube-art.svg" alt=""><i class="cube" aria-hidden="true"></i></template>
+<template id="art-bus-jam"><img class="scene-svg" src="./assets/bus-jam-art.svg" alt=""></template>
+<template id="art-glow-trail"><img class="scene-svg" src="./assets/glow-trail-art.svg" alt=""></template>
+<template id="art-twilight"><i class="emblem" aria-hidden="true"></i></template>
+<template id="art-queens"><img class="scene-svg" src="./assets/queens-art.svg" alt=""></template>
+<template id="art-tic-tac-toe"><img class="scene-svg" src="./assets/tic-tac-toe-art.svg" alt=""></template>
+<template id="art-boxes"><img class="scene-svg" src="./assets/boxes-art.svg" alt=""></template>
 </body>
 </html>

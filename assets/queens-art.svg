@@ -1,0 +1,15 @@
+<svg viewBox="0 0 480 210" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<g transform="translate(93 66) scale(.79) rotate(-12 67 50)">
+<path d="M5 19L39 44L65 7L93 44L127 19L110 78H22Z" fill="#e69027"/>
+<path d="M5 15L39 40L65 3L93 40L127 15L110 69H22Z" fill="#ffd660"/>
+<path d="M9 22L39 46L65 8L94 45L124 23" stroke-width="5" stroke="#fff2a7" fill="none" stroke-linejoin="round"/>
+<path d="M28 84H105" stroke="#ec9136" stroke-width="11" stroke-linecap="round"/>
+<path d="M28 80H105" stroke="#ffdf85" stroke-width="10" stroke-linecap="round"/>
+<path d="M66 34L77 47L66 60L55 47Z" fill="#a287f0"/>
+<circle cx="5" cy="14" r="7.5" fill="#fff29d"/>
+<circle cx="65" cy="4" r="7.5" fill="#fff29d"/>
+<circle cx="127" cy="14" r="7.5" fill="#fff29d"/>
+</g>
+<path fill="#fff2a1" d="M0-19Q3-3 16 0Q3 3 0 19Q-3 3-16 0Q-3-3 0-19Z" transform="translate(83 79) scale(0.56)"/>
+<path fill="#fff2a1" d="M0-19Q3-3 16 0Q3 3 0 19Q-3 3-16 0Q-3-3 0-19Z" transform="translate(228 58) scale(0.55)"/>
+</svg>

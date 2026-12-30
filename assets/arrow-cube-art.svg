@@ -1,0 +1,7 @@
+<svg viewBox="0 0 480 210" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#3288ab" opacity=".35" stroke-width="3" fill="none">
+<path d="m27 164 61 31 62-31v-67L89 67 27 97zM27 97l61 31 62-31m-62 31v67"/>
+<path d="m346 31 44 23 44-23v49l-44 23-44-23zM390 54v49M346 31l44-23 44 23"/>
+<path d="M75 36h64m-18-13 18 13-18 13M401 161h-61m18-13-18 13 18 13" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

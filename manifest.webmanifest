@@ -7,14 +7,33 @@
   "start_url": "/Games-Dashboard/?launch=dashboard",
   "scope": "/Games-Dashboard/",
   "display": "standalone",
-  "background_color": "#18141f",
-  "theme_color": "#18141f",
+  "background_color": "#f8f9f6",
+  "theme_color": "#f8f9f6",
   "related_applications": [
-    { "platform": "webapp", "url": "/Games-Dashboard/manifest.webmanifest", "id": "/Games-Dashboard/" }
+    {
+      "platform": "webapp",
+      "url": "/Games-Dashboard/manifest.webmanifest",
+      "id": "/Games-Dashboard/"
+    }
   ],
   "icons": [
-    { "src": "./icons/ultimate-games-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./icons/ultimate-games-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "./icons/ultimate-games-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "./icons/dashboard-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/dashboard-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/dashboard-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

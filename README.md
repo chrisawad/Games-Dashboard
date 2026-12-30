@@ -1,6 +1,6 @@
-# Ultimate Games
+# My Games
 
-[Play Ultimate Games](https://games.chrisawad.com/)
+[Play My Games](https://games.chrisawad.com/)
 
 Games Dashboard is the home for browser games by [Chris Awad](https://github.com/chrisawad). Choose a game below to play it on its own site. To keep a game on your home screen, open it and use its install action or your browser’s install menu.
 
@@ -20,8 +20,12 @@ Games Dashboard is the home for browser games by [Chris Awad](https://github.com
 
 The [game catalog](catalog.json) includes each game’s play URL, source repository, description, play modes, and launcher artwork. Each icon in [icons](icons) comes from the corresponding game.
 
-## Dashboard brief
+## Using the dashboard
 
-Use **Ultimate Games** for the page heading and browser title, **Dashboard** for the top bar, and **Games Dashboard** for the installed app name. Build a mobile-friendly game library with the deep violet and lavender gradients of Tic Tac Toe and the indigo, plum, and soft pink glow of Glow Words. Keep the original game artwork and give each card a readable description, play modes, and a direct Play link.
+The **My Games** library opens in Daylight. Choose the sun or moon to change themes, and use the heart on a game to keep it in Favorites. These settings stay in this browser. Search by name, description, or play mode. Open Details for full descriptions, joining options, and source links.
 
-Give the dashboard its own launcher icon, manifest identity, and service worker scoped to `/Games-Dashboard/`. Cache the game catalog and icons for offline browsing. Launch games as top-level pages at their own addresses. Each game handles its own installation through its existing install action or the browser’s native install or Add to Home Screen feature.
+The installed app is still named **Games Dashboard**. It keeps its original identity, start URL, and service worker scope under `/Games-Dashboard/`. After a successful first visit, the library and its artwork are available offline. Each game launches at its own address and manages its own installation. Opening a game for the first time can require a connection.
+
+## Maintaining the library
+
+This is a static GitHub Pages site. There is no build step. Keep the catalog order, game summaries, full descriptions, original modes, and the table above in sync. The service worker adds the catalog's icons and optional covers to its list of fixed assets. On each release, update the version in [sw.js](sw.js) and the matching dashboard-shell tag in [index.html](index.html). Check [the design notes](DESIGN.md) for the responsive layout, artwork and release tests.

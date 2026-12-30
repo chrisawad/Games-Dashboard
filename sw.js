@@ -1,31 +1,54 @@
-// Bump this version when shipping changes to the offline library.
+// Keep the prefix and message protocol so previously installed dashboards update in place.
 const CACHE_PREFIX = "ultimate-games-dashboard::";
-const CACHE_NAME = CACHE_PREFIX + "v20";
+const VERSION = "v21";
+const CACHE_NAME = CACHE_PREFIX + VERSION;
 const root = self.registration.scope;
 const absolute = path => new URL(path, root).href;
 const indexUrl = absolute("index.html");
 const catalogUrl = absolute("catalog.json");
 const shell = [
-  "index.html", "styles.css", "app.js", "manifest.webmanifest",
-  "assets/bricolage-latin.woff2", "assets/arcade-night.png",
-  "assets/strada-gt-cover.webp", "assets/doodle-dash-plane.svg", "assets/doodle-dash-planet.svg",
-  "assets/arrow-cube-cover.png", "assets/bus-jam-cover.png", "assets/glow-words-cover.png",
-  "assets/tic-tac-toe-cover.png", "assets/boxes-cover.png", "assets/queens-cover.webp",
-  "assets/glow-trail-cover.png", "assets/twilight-cover.webp", "assets/little-sparks-cover.webp",
-  "icons/ultimate-games-180.png", "icons/ultimate-games-192.png", "icons/ultimate-games-512.png"
+  "styles.css", "app.js", "manifest.webmanifest",
+  "assets/bricolage-latin.woff2", "assets/dm-sans.woff2", "assets/controller.svg",
+  "assets/arcade-daylight.webp", "assets/arcade-evening.webp",
+  "assets/little-sparks-art.svg", "assets/arrow-cube-art.svg", "assets/bus-jam-art.svg",
+  "assets/glow-trail-art.svg", "assets/twilight-emblem.svg", "assets/queens-art.svg",
+  "assets/tic-tac-toe-art.svg", "assets/boxes-art.svg", "assets/doodle-dash-art.svg",
+  "assets/doodle-dash-ghost.svg", "assets/doodle-dash-pencil.svg",
+  "assets/doodle-dash-plane.svg", "assets/doodle-dash-planet.svg",
+  "icons/dashboard-180.png", "icons/dashboard-192.png", "icons/dashboard-512.png",
+  "icons/dashboard-maskable.png"
 ];
 
-self.addEventListener("install", event => {
-  event.waitUntil((async () => {
-    const response = await fetch(catalogUrl, { cache: "reload" });
-    if (!response.ok) throw new Error("Could not cache the catalog");
-    const games = await response.clone().json();
-    const files = [...shell, ...games.map(game => game.icon)];
-    const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(files.map(file => new Request(absolute(file), { cache: "reload" })));
+async function cacheDashboard() {
+  const [page, response] = await Promise.all([
+    fetch(indexUrl, {cache: "reload"}),
+    fetch(catalogUrl, {cache: "reload"})
+  ]);
+  if (!page.ok || !response.ok) throw new Error("Could not load the dashboard");
+  // Pages can briefly serve assets from two releases during a rollout.
+  if (!(await page.clone().text()).includes('name="dashboard-shell" content="' + VERSION + '"')) {
+    throw new Error("Dashboard update is still deploying");
+  }
+  const games = await response.clone().json();
+  if (!games.length) throw new Error("Could not cache the catalog");
+  const files = new Set(shell);
+  for (const game of games) {
+    files.add(game.icon);
+    if (game.cover) files.add(game.cover);
+  }
+  const existed = await caches.has(CACHE_NAME);
+  const cache = await caches.open(CACHE_NAME);
+  try {
+    await cache.addAll([...files].map(path => new Request(absolute(path), {cache: "reload"})));
+    await cache.put(indexUrl, page);
     await cache.put(catalogUrl, response);
-  })());
-});
+  } catch (error) {
+    if (!existed) await caches.delete(CACHE_NAME);
+    throw error;
+  }
+}
+
+self.addEventListener("install", event => event.waitUntil(cacheDashboard()));
 
 self.addEventListener("message", event => {
   if (event.data?.type === "APPLY_DASHBOARD_UPDATE") event.waitUntil(self.skipWaiting());

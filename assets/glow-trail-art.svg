@@ -1,0 +1,33 @@
+<svg viewBox="0 0 480 210" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="traildots" x="0" y="0" width="36" height="36" patternUnits="userSpaceOnUse">
+<circle cx="6" cy="15" r="2.7" fill="#799cb9" opacity=".34"/>
+</pattern>
+<linearGradient id="trailcolor">
+<stop stop-color="#ffcf64"/>
+<stop offset=".52" stop-color="#ff8977"/>
+<stop offset="1" stop-color="#ff569a"/>
+</linearGradient>
+<path id="trailroute" d="M114 159V72Q114 51 136 51H164Q186 51 186 72V137Q186 159 208 159H272Q294 159 294 137V73Q294 51 316 51H340Q362 51 362 73V148"/>
+<filter id="glowtrail">
+<feGaussianBlur stdDeviation="7"/>
+</filter>
+</defs>
+<rect width="480" height="210" fill="#122f4a"/>
+<rect width="480" height="210" fill="url(#traildots)"/>
+<g stroke="url(#trailcolor)" stroke-linecap="round" fill="none">
+<use href="#trailroute" stroke-width="30" filter="url(#glowtrail)" opacity=".32"/>
+<use href="#trailroute" stroke-width="18"/>
+</g>
+<circle cx="114" cy="159" r="20" fill="#15324b" stroke="#ffcf64" stroke-width="7"/>
+<text x="114" y="167" text-anchor="middle" fill="#fff" font-family="DM, sans-serif" font-weight="900" font-size="24">1</text>
+<circle cx="186" cy="86" r="20" fill="#15324b" stroke="#ffae74" stroke-width="7"/>
+<text x="186" y="94" text-anchor="middle" fill="#fff" font-family="DM, sans-serif" font-weight="900" font-size="24">2</text>
+<circle cx="294" cy="121" r="20" fill="#15324b" stroke="#ff7884" stroke-width="7"/>
+<text x="294" y="129" text-anchor="middle" fill="#fff" font-family="DM, sans-serif" font-weight="900" font-size="24">3</text>
+<circle cx="362" cy="148" r="20" fill="#15324b" stroke="#ff569a" stroke-width="7"/>
+<text x="362" y="156" text-anchor="middle" fill="#fff" font-family="DM, sans-serif" font-weight="900" font-size="24">4</text>
+<path fill="#ffefaf" d="M0-19Q3-3 16 0Q3 3 0 19Q-3 3-16 0Q-3-3 0-19Z" transform="translate(55 81) scale(0.57)"/>
+<path fill="#a4f0eb" d="M0-19Q3-3 16 0Q3 3 0 19Q-3 3-16 0Q-3-3 0-19Z" transform="translate(424 153) scale(0.45)"/>
+<path fill="#cae4f3" d="M0-19Q3-3 16 0Q3 3 0 19Q-3 3-16 0Q-3-3 0-19Z" transform="translate(238 40) scale(0.42)"/>
+</svg>
