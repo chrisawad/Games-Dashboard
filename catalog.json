@@ -93,6 +93,18 @@
     "sourceIcon": "https://chrisawad.github.io/Glow-Trail/icons/icon-192.png"
   },
   {
+    "id": "glow-balance",
+    "title": "Glow Balance",
+    "description": "Balance three suns and three moons in each row and column. Follow the clues and avoid three matching symbols in a row.",
+    "modes": [
+      "Solo puzzle"
+    ],
+    "playUrl": "https://chrisawad.github.io/Glow-Balance/",
+    "repositoryUrl": "https://github.com/chrisawad/Glow-Balance",
+    "icon": "icons/glow-balance.png",
+    "sourceIcon": "https://chrisawad.github.io/Glow-Balance/icon-192.png"
+  },
+  {
     "id": "queens",
     "title": "Queens",
     "description": "Place seven queens so each row, column, and colored region has exactly one. No two queens may touch, even diagonally.",
